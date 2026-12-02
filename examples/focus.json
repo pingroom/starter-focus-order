@@ -1,0 +1,102 @@
+{
+  "auditId": "checkout-modal-v1",
+  "title": "Checkout focus audit",
+  "context": "Identify the active UI context.",
+  "snapshot": {
+    "reference": "Fictional build 7: open checkout snapshot",
+    "scope": "single-document"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "label": "Background navigation",
+      "treeOrder": 0,
+      "programmaticEligible": false,
+      "sequentialEligible": false,
+      "tabIndex": null
+    },
+    {
+      "id": "heading",
+      "label": "Review your order",
+      "treeOrder": 10,
+      "programmaticEligible": true,
+      "sequentialEligible": false,
+      "tabIndex": -1
+    },
+    {
+      "id": "email",
+      "label": "Email address",
+      "treeOrder": 20,
+      "programmaticEligible": true,
+      "sequentialEligible": true,
+      "tabIndex": 0
+    },
+    {
+      "id": "confirm",
+      "label": "Confirm order",
+      "treeOrder": 30,
+      "programmaticEligible": true,
+      "sequentialEligible": true,
+      "tabIndex": 0
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel",
+      "treeOrder": 40,
+      "programmaticEligible": true,
+      "sequentialEligible": true,
+      "tabIndex": null
+    }
+  ],
+  "contexts": [
+    {
+      "id": "dialog",
+      "label": "Checkout dialog",
+      "reference": "Build 7: dialog boundary",
+      "memberIds": [
+        "heading",
+        "email",
+        "confirm",
+        "cancel"
+      ],
+      "initialTargetId": "heading",
+      "expectedTabOrder": [
+        "email",
+        "confirm",
+        "cancel"
+      ]
+    },
+    {
+      "id": "narrow",
+      "label": "Form region only",
+      "reference": "Build 7: form-only hypothesis",
+      "memberIds": [
+        "heading",
+        "email",
+        "confirm"
+      ],
+      "initialTargetId": "heading",
+      "expectedTabOrder": [
+        "email",
+        "confirm"
+      ]
+    },
+    {
+      "id": "reversed",
+      "label": "Cancel before confirm",
+      "reference": "Flow spec 6: cancel-first",
+      "memberIds": [
+        "heading",
+        "email",
+        "confirm",
+        "cancel"
+      ],
+      "initialTargetId": "heading",
+      "expectedTabOrder": [
+        "email",
+        "cancel",
+        "confirm"
+      ]
+    }
+  ]
+}
